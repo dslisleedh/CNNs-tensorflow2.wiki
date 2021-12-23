@@ -8,7 +8,7 @@
 
 ### ReLU
 
-보통 사용한 Sigmoid<img src="https://render.githubusercontent.com/render/math?math=(1%2Be^{-x})^{-1}">나 tahn<img src="https://render.githubusercontent.com/render/math?math=(e^x%2De^{-x})/(e^x%2Be^{-x})">와 같은 Saturating nonlinear 활성화 함수들은 느림. 이에 Nonlinear 활성화 함수인 ReLU(<img src="https://render.githubusercontent.com/render/math?math=max(0, x)">)를 사용함
+보통 사용한 Sigmoid(<img src="https://render.githubusercontent.com/render/math?math=(1%2Be^{-x})^{-1}">)나 tanh(<img src="https://render.githubusercontent.com/render/math?math=(e^x%2De^{-x})/(e^x%2Be^{-x})">)와 같은 Saturating nonlinear 활성화 함수들은 느림. 이에 Nonlinear 활성화 함수인 ReLU(<img src="https://render.githubusercontent.com/render/math?math=max(0, x)">)를 사용함
 
 ### Local Response Normalization
 
