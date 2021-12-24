@@ -5,13 +5,13 @@
     <em>논문에 모델 구조 그림이 없어 https://www.kaggle.com/blurredmachine/vggnet-16-architecture-a-complete-guide 에서 가져옴</em>
 </p>
 
-# 배경
+## 배경
 
 3x3 커널 사이즈만 사용한 깊은 구조의 모델을 제안하여 2014 ImageNet 대회에서 준우승
 
-# Points
+## Points
 
-## Removed LRN
+### Removed LRN
 
 <p align = "center">
     <img src="https://github.com/dslisleedh/CNNs-tensorflow2/blob/main/2VGGNet/src/LRNuseless.jpg" alt>
@@ -23,7 +23,7 @@
 AlexNet에서 사용한 LRN이 성능에 좋은 영향을 주지 못하며 Parameter만 추가하기에 사용하지 않음
 
 
-## Succesive 3x3 Kernel
+### Succesive 3x3 Kernel
 <p align = "center">
     <img src="https://media.vlpt.us/images/snoop2head/post/987a17f1-f2f4-4e91-9582-075dcf496486/Screen-Shot-2018-04-17-at-5.32.45-PM.png" alt>
 </p>
