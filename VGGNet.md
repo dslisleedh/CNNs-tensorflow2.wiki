@@ -13,14 +13,15 @@
 
 ## Removed LRN
 
-AlexNet에서 사용한 LRN이 성능에 좋은 영향을 주지 못하며 Parameter만 추가하기에 사용하지 않음
-
 <p align = "center">
     <img src="https://github.com/dslisleedh/CNNs-tensorflow2/blob/main/2VGGNet/src/LRNuseless.jpg" alt>
 </p>
 <p align = "center">
     <em>Fig1. LRN을 사용하지않은 모델(A)와 사용한모델(A-LRN)의 성능 차이</em>
 </p>
+
+AlexNet에서 사용한 LRN이 성능에 좋은 영향을 주지 못하며 Parameter만 추가하기에 사용하지 않음
+
 
 ## Succesive 3x3 Kernel
 <p align = "center">
