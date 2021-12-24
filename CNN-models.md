@@ -2,7 +2,7 @@
 
 ![https://github.com/dslisleedh/CNNs-tensorflow2/blob/main/1AlexNet/src/Model.jpg?raw=true](https://github.com/dslisleedh/CNNs-tensorflow2/blob/main/1AlexNet/src/Model.jpg?raw=true)
 
-## 요약
+## 배경
 
 처음으로 CNN을 사용해 다른 방법들을 제치고 ImageNet 대회에서 엄청난 차이로 우승함. 
 
