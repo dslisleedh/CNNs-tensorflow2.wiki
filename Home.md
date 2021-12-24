@@ -1,1 +1,1 @@
-Welcome to the CNNs-tensorflow2 wiki!
+논문 읽으면서 느낀 점이나 중요하다 생각한점, 그리고 모델을 실제로 구현하면서 느낀 점들을 기록하고 공유하는 공간
