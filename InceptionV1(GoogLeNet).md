@@ -44,6 +44,6 @@ Fig1.에 잘보면 노란색의 분기된 분류기들을 볼 수 있음. 깊은
 
 Parameter 수를 구하는 방법 :  
 <img src="https://render.githubusercontent.com/render/math?math=W_c=K_{height}\times K_{width}\times C_{in}\times C_{out}">  
-<img src="https://render.githubusercontent.com/render/math?math=B_c=C_{out}"> 
+<img src="https://render.githubusercontent.com/render/math?math=B_c=C_{out}">  
 <img src="https://render.githubusercontent.com/render/math?math=P_c=W_c%2BB_c">  
 해당 방법으로 구해보면 9.4k개가 나오는데 논문에서는 2.7k라 표기되어있음. TF2 Keras로 확인해봐도 9.4k인데 왜?
