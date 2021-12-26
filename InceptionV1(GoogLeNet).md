@@ -16,7 +16,7 @@
 1. Overfitting  
 모델이 커질수록 overfit되기 쉬워지기에, 더 많은 데이터를 요구하게됨. 하지만 label의 품질이나, label하는데 필요한 자금 등에서 제약을 받는 경우가 생김.
 
-2. Increased use of comoptational source  
+2. Increased use of computational source  
 더 많은 데이터를 처리해야하고 한 번의 예측을 할 때 더 많은 연산을 해야 하나, 대부분의 상황에서 Computational budget은 유한하기에 문제가 됨. (최근에 굉장히 많이 느끼는중)  
 
 이 두 가지 방식은 완전 연결된 방식에서 sparsely하게 연결된 구조를 사용함으로 해결 가능함. [Provable Bounds for Learning Some Deep Representation](https://arxiv.org/abs/1310.6343)에서 제안된 모델 생성방식("sparse deep neural net의 optimal network topology는 마지막 층 활성화 값의 상관계수를 이용해 만들 수 있다." 라는데 아직 논문을 안봐서 정확히 어떤 의미인지는 모르겠음. 나중에 수정할 예정.)을 이용해 최적의 sparse network를 만들 것임.  
