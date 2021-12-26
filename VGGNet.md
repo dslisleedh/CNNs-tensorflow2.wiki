@@ -9,7 +9,7 @@
 
 3x3 커널 사이즈만 사용한 깊은 구조의 모델을 제안하여 2014 ImageNet 대회에서 준우승
 
-## Points
+## Key points
 
 ### Removed LRN
 
