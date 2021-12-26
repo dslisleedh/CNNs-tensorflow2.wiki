@@ -35,7 +35,7 @@
 
 ### Auxiliary classifier  
 
-Fig1.에 잘보면 노란색의 분기된 분류기들을 볼 수 있음. 깊은 구조의 신경망에서 주 문제는 gradient를 효율적으로 모든 레이어에 흘려주는 것임. 연구 중 network의 middle stage의 output들이 굉장히 discriminative하다는 것을 발견했기에, lower layer에 더 많은 gradient를 흘려주려는 목적으로 각 inception stage 뒤(3b, 4e)에 classifier를 추가적으로 달아줌. Training동안 loss의 30%정도로 사용하고, Training이 끝난 후에는 제거함.  
+Fig1.에 잘보면 노란색의 분기된 분류기들을 볼 수 있음. 깊은 구조의 신경망에서 주 문제는 gradient를 효율적으로 모든 레이어에 흘려주는 것임. 연구 중 network의 middle stage의 output들이 굉장히 discriminative하다는 것을 발견했기에, lower layer에 더 많은 gradient를 흘려주려는 목적으로 각 inception stage 뒤(3b, 4e)에 q분류기를 추가적으로 달아줌. Training동안 loss의 30%정도로 사용하고, Training이 끝난 후에는 제거함.  
 
 ## 이해 안가는 부분  
 
