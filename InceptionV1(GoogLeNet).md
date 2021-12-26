@@ -7,11 +7,11 @@
 
 ## 배경
 
-Network-In-Network(1x1 Conv. Layer)와 [Provable Bounds for Learning Some Deep Representation](https://arxiv.org/abs/1310.6343)에서 제안된 모델 생성 알고리즘을 이용해, 효율적이면서도 깊은 구조의 CNN model을 만들어 2014 ImageNet 대회에서 VGGNet을 꺾고 우승함.
+[Network-In-Network](https://arxiv.org/abs/1312.4400)와 [Provable Bounds for Learning Some Deep Representation](https://arxiv.org/abs/1310.6343)에서 제안된 모델 생성 알고리즘을 이용해, 효율적이면서도 깊은 구조의 CNN model을 만들어 2014 ImageNet 대회에서 VGGNet을 꺾고 우승함.
 
 ## 목표  
 
-이전의 CNN model의 발전은 주로 size를 키우는 방향으로 발전됐음. size는 depth(네트워크의 깊이)와 width(한 레벨에 사용되는 unit의 수)를 의미하며, size를 키우는 것만으로도 안정적으로 모델의 퀄리티를 높일 수 있음. 하지만 size를 키우는 것은 두가지 부작용이 존재함.
+이전의 CNN model의 발전은 주로 size를 키우는 방향으로 발전됐음. Size는 depth(네트워크의 깊이)와 width(한 레벨에 사용되는 unit의 수)를 의미하며, size를 키우는 것만으로도 안정적으로 모델의 퀄리티를 높일 수 있음. 하지만 size를 키우는 것은 두가지 부작용이 존재함.
 
 1. Overfitting  
 모델이 커질수록 overfit되기 쉬워지기에, 더 많은 데이터를 요구하게됨. 하지만 label의 품질이나, label하는데 필요한 자금 등에서 제약을 받는 경우가 생김.
@@ -26,7 +26,7 @@ Network-In-Network(1x1 Conv. Layer)와 [Provable Bounds for Learning Some Deep R
 
 ## Key points  
 
-### Inception  
+### Inception module  
 <p align = "center">
     <img src="https://github.com/dslisleedh/CNNs-tensorflow2/blob/main/3Inception/src/InceptionV1(GoogLeNet)/Inception.jpg" alt>
 </p>
@@ -46,4 +46,4 @@ Parameter 수를 구하는 방법 :
 <img src="https://render.githubusercontent.com/render/math?math=W_c=K_{height}\times K_{width}\times C_{in}\times C_{out}">  
 <img src="https://render.githubusercontent.com/render/math?math=B_c=C_{out}">  
 <img src="https://render.githubusercontent.com/render/math?math=P_c=W_c%2BB_c">  
-해당 방법으로 구해보면 9.4k개가 나오는데 논문에서는 2.7k라 표기되어있음. TF2 Keras로 확인해봐도 9.4k인데 왜?
+해당 방법으로 구해보면 9472개가 나오는데 논문에서는 2.7k라 표기되어있음. TF2 Keras로 확인해봐도 9472개인데 왜?
