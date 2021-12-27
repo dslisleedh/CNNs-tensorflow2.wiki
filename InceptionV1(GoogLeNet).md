@@ -49,7 +49,7 @@ Inception의 구조는 4가지 path로 구성됨. 각각의 Conv. path는 patch-
 |--|--|--|--|
 |계산비용|<img src="https://render.githubusercontent.com/render/math?math=1\times 1\times C_{in}\times C_{out}=C_{in}C_{out}">|<img src="https://render.githubusercontent.com/render/math?math=3\times 3\times C_{in}\times C_{out}=9C_{in}C_{out}">|<img src="https://render.githubusercontent.com/render/math?math=5\times 5\times C_{in}\times C_{out}=25C_{in}C_{out}">|  
 <p align = "center">
-    <em>Tab2. Kernel size 별 parameter 수</em>
+    <em>Tab2. Kernel size 별 parameter 수(Bias 제외)</em>
 </p>
 
 하지만 3x3와 5x5커널은 Tab2.에서 보이듯이 filter 수를 1만 늘려도 1x1 kernel에 비해서 parameter 숫자가 9 ~ 25배 증가함. 즉 계산 비용이 크기 때문에 filter를 늘리는 것이 부담되고 그렇다고 filter를 줄이자니 bottleneck이 발생할 것임. 또한 이전 channel의 수도 영향을 미치기에, 4개의 path를 concat한 큰 channel을 그냥 넣으면 계산상으로 매우 비효율적임. 그래서 3x3, 5x5 kernel Conv. layer 앞에 Demension reduction 목적으로 1x1 kernel Conv. layer를 추가함. 물론 ReLU로 한번 더 근사해주는 목적도 있음. Maxpool layer 뒤에도 같은 목적으로 1x1 kernel Conv. layer를 붙임.  
