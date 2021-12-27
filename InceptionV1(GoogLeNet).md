@@ -53,12 +53,11 @@ Inception의 구조는 4가지 path로 구성됨. 각각의 Conv. path는 patch-
     <em>Tab2. Kernel size 별 parameter 수(Bias 제외)</em>
 </p>
 
-하지만 3x3와 5x5커널은 Tab2.에서 보이듯이 filter 수를 1만 늘려도 1x1 kernel에 비해서 parameter 숫자가 9 ~ 25배 증가함. 즉 계산 비용이 크기 때문에 filter를 늘리는 것이 부담되고 그렇다고 filter를 줄이자니 bottleneck이 발생할 것임. 또한 이전 channel의 수도 영향을 미치기에 이전 Inception module에서 나온 outpu, 즉 4개의 path를 concat한 큰 channel을 그냥 넣으면 계산상으로 매우 비효율적임. 그래서 3x3, 5x5 kernel Conv. layer 앞에 Demension reduction 목적으로 1x1 kernel Conv. layer를 추가함. 물론 ReLU로 한번 더 근사해주는 목적도 있음. Maxpool layer 뒤에도 같은 목적으로 1x1 kernel Conv. layer를 붙임.  
+하지만 3x3와 5x5커널은 Tab2.에서 보이듯이 filter 수를 1만 늘려도 1x1 kernel에 비해서 parameter 숫자가 9 ~ 25배 증가함. 즉 계산 비용이 크기 때문에 filter를 늘리는 것이 부담되고 그렇다고 filter를 줄이자니 bottleneck이 발생할 것임. 또한 이전 channel의 수도 영향을 미치기에 이전 Inception module에서 나온 output, 즉 4개의 path를 concat한 큰 channel을 그냥 넣으면 계산상으로 매우 비효율적임. 그래서 3x3, 5x5 kernel Conv. layer 앞에 Demension reduction 목적으로 1x1 kernel Conv. layer를 추가함. 물론 ReLU로 한번 더 근사해주는 목적도 있음. Maxpool layer 뒤에도 같은 목적으로 1x1 kernel Conv. layer를 붙임.  
 
 ### Global average pooling before Classifier  
 
-분류기 앞에서 feature map을 flatten을 한 뒤 MLP를 쌓는 것 보다 Global average pooling을 한 뒤 MLP를 쌓는 것이 성능이 더 좋았다 NIN 논문에서 제안되어 있기에 
-Inception에서도 이를 차용했으며, top-1 accuracy가 .6% 증가했다함. GAP를 사용하더라도 Dropout을 넣는 것은 필수적임.  
+분류기 앞에서 feature map을 flatten을 한 뒤 MLP를 쌓는 것 보다 Global average pooling을 한 뒤 MLP를 쌓는 것이 성능이 좋다고 앞의 NIN 논문에서 제안됨. 실제로 VGGNet을 보면 parameter의 90% 이상이 Fully-Connected layer에 위치하는 것을 볼 수 있음. 이는 overfit을 유발하기 굉장히 쉽기에 GAP로 parameter를 대폭 줄인 것이며, Inception도 이를 차용함. GAP를 사용하더라도 Dropout을 넣는 것은 필수적임.  
 
 ### Auxiliary classifier  
 
