@@ -26,9 +26,9 @@ Depth가 늘어날 수록 신경망의 표현력이 좋아지기에 당연히 �
 
 ### Deep Residual Learning Framework  
 
-데이터 x를 mapping할 이상적인 함수를 <img src="https://render.githubusercontent.com/render/math?math=H(x)">가 존재한다 가정해보자. 이전 연구들은 몇개의 Stacked-layer(네트워크 전체가 아니여도 됨)로 <img src="https://render.githubusercontent.com/render/math?math=H(x)">를 찾는 것을 목적으로 했음. 하지만 본 논문에서는 <img src="https://render.githubusercontent.com/render/math?math=H(x)">의 잔차 <img src="https://render.githubusercontent.com/render/math?math=F(x):H(x) - x">를 학습하려 함. 위 <img src="https://render.githubusercontent.com/render/math?math=F(x)">의 식으로 이상적인 매핑함수 <img src="https://render.githubusercontent.com/render/math?math=H(x)">를 변경하면 <img src="https://render.githubusercontent.com/render/math?math=F(x) %2B x">가 되며, stacked-layer는 <img src="https://render.githubusercontent.com/render/math?math=F(x)">만 학습하면 됨. 학습과정에서 reference할 것(<img src="https://render.githubusercontent.com/render/math?math=x ">)이 생겼기에 당연히 기존 학습보다 난이도가 낮아짐.  
+데이터 x를 mapping할 이상적인 함수를 <img src="https://render.githubusercontent.com/render/math?math=H(x)">가 존재한다 가정해보자. 이전 연구들은 몇개의 Stacked-layer(네트워크 전체가 아니여도 됨)로 <img src="https://render.githubusercontent.com/render/math?math=H(x)">를 찾는 것을 목적으로 했음. 하지만 본 논문에서는 <img src="https://render.githubusercontent.com/render/math?math=H(x)">의 잔차 <img src="https://render.githubusercontent.com/render/math?math=F(x):H(x) - x">를 학습하려 함. 위 <img src="https://render.githubusercontent.com/render/math?math=F(x)">의 식으로 이상적인 매핑함수 <img src="https://render.githubusercontent.com/render/math?math=H(x)">를 변경하면 <img src="https://render.githubusercontent.com/render/math?math=F(x) %2B x">가 되며, stacked-layer는 <img src="https://render.githubusercontent.com/render/math?math=F(x)">만 학습하면 됨. 학습과정에서 reference할 것(<img src="https://render.githubusercontent.com/render/math?math=x ">)이 있으며, <img src="https://render.githubusercontent.com/render/math?math=H(x)">를 근사하는 것 보다 잔차를 0에 가깝게 만드는 것이 당연히 더 쉽기에 당연히 기존 학습보다 난이도가 낮아짐.  
 
-Feed-forward neural net 에서는 x를 x가 1개 이상의 층을 거쳐 나온 결과값에 더해주는 방식(skip-connection)으로 이를 구현했으며, 기존 아키텍쳐에도 쉽게 적용할 수 있고 적용하더라도 추가적인 parameter나 computational complexity가 증가하지 않는 장점이 있다 한다.  
+Feed-forward neural net 에서는 x를 1개 이상의 층을 거쳐 나온 결과값에 더해주는 방식(skip-connection)으로 이를 구현했으며, 기존 아키텍쳐에도 쉽게 적용할 수 있고 적용하더라도 추가적인 parameter나 computational complexity가 증가하지 않는 장점이 있다 한다.  
 
 **요약 : ResNet은 깊은 신경망이 답을 더 잘 찾을 수 있도록 도와주는 잔차 학습을 차용하여 degradation problem을 해결해 매우 깊은 신경망을 구현함**  
 
@@ -36,4 +36,6 @@ Feed-forward neural net 에서는 x를 x가 1개 이상의 층을 거쳐 나온 
 
 ### Identity mapping by shortcut  
 
-asdaf
+<p align = "center">
+<img width = "250" height = "150" src="https://render.githubusercontent.com/render/math?math=\begin{matrix}y_l=F(x_l,\left\{ W_i \right\})%2bx_l, \\ x_{l%2b1}=f(y_l) \end{matrix}">  
+</p>
