@@ -99,7 +99,7 @@ shortcut-connection의 차원을 맞추는 방법은 여러가지를 고려했�
     <em>Fig.5 ResNet34(좌)와 ResNet50(우)의 building block</em>
 </p>  
 
- Residual network를 매우 깊게 쌓기 위해 building block을 bottleneck 구조로 약간 변경한 것임. Bottleneck 구조는 parameter를 줄이는 것이 주 목적이다. Fig.5의 오른쪽 구조를 보면 1x1 커널로 256채널의 input을 64채널로 축소한 뒤 3x3 커널을 적용하고 다시 1x1커널을 이용, 256차원으로 복구한 뒤 shortcut-connection과 element-wise addition을 한다. 각 block의 parameter를 계산해 보면  
+ Residual network를 매우 깊게 쌓기 위해 building block을 bottleneck 구조로 약간 변경한 것임. Bottleneck 구조는 parameter를 줄이는 것이 주 목적임. Fig.5의 오른쪽 구조를 보면 1x1 커널로 256채널의 input을 64채널로 축소한 뒤 3x3 커널을 적용하고 다시 1x1커널을 이용, 256차원으로 복구한 뒤 shortcut-connection과 element-wise addition함. 각 block의 parameter를 계산해 보면  
 
 |Stage (input dims)|3x3 only  building block(ResNet34)|bottleneck block(ResNet50)|
 |---|---|---|
@@ -113,8 +113,7 @@ shortcut-connection의 차원을 맞추는 방법은 여러가지를 고려했�
     <em>Fig.6 ResNet의 parameter 및 hyperparameter</em>
 </p>  
 
-Bottleneck block이 4배나 더 많은 공간정보(channel)을 다루고 하나의 block에 더 많은 레이어가 들어가있지만, 오히려 parameter의 수가 적은 것을 볼 수 있음. 물론 Eqn.(2)의 linear projection(<img src="https://render.githubusercontent.com/render/math?math=W_s">)이나 마지막의 분류기의 FFN Layer때문에 더 많은 parameter를 갖긴함. Fig.6을 확인하면 ResNet50이 ResNet34보다 같은 블록 갯수에 레이어가 16개나 많지만 parameter 개수는 <img src="https://render.githubusercontent.com/render/math?math=2\times 10^8">개 밖에 차이나지 않는 것을 볼 수 있음.  
-
+Bottleneck block이 4배나 더 많은 공간정보(channel)을 다루고 하나의 block에 더 많은 레이어가 들어가있지만, 오히려 parameter의 수가 적은 것을 볼 수 있음. 물론 Eqn.(2)의 linear projection(<img src="https://render.githubusercontent.com/render/math?math=W_s">)이나 마지막의 분류기의 FFN Layer때문에 더 많은 parameter를 갖긴함. Fig.6을 확인하면 ResNet50이 ResNet34보다 같은 블록 갯수에 레이어가 16개나 많지만 parameter 개수는 <img src="https://render.githubusercontent.com/render/math?math=2\times 10^8">개 밖에 차이나지 않음.
 <p align = "center">
     <img src="https://github.com/dslisleedh/CNNs-tensorflow2/blob/main/4ResNet/src/BuildingBlocks.jpg">  
 </p>  
