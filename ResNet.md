@@ -154,13 +154,13 @@ ResNet34-A는 shortcut-connection의 차원을 zero padding으로 맞춰서 shor
 이를 얕은 <img src="https://render.githubusercontent.com/render/math?math=l">층에 대한 깊은 <img src="https://render.githubusercontent.com/render/math?math=L">층의 식으로 일반화하면 
 
 <p align = "center">
-<img width = "300" src="https://render.githubusercontent.com/render/math?math=x_L=\sum_{k=l}^{L%2D1} F(x_i,W_i)">  
+<img width = "300" src="https://render.githubusercontent.com/render/math?math=x_L=x_l%2b\sum_{k=l}^{L%2D1} F(x_i,W_i)">  
 </p>  
 <p align = "center">
     <em>Eqn.(5) Generalized Residual Units </em>
 </p>  
 
-이런식으로 식이 완성됨. 즉 기존의 식은 각 레이어가 서로 곱해졌으나, <img src="https://render.githubusercontent.com/render/math?math=f">를 identity mapping으로 바꿈으로써 input에 **각 층들이 더해지는 형태**가 됨.  
+이런식으로 식이 완성됨. 즉 기존의 식은 각 층들이 서로 곱해졌으나, <img src="https://render.githubusercontent.com/render/math?math=f">를 identity mapping으로 바꿈으로써 input에 **각 층들이 더해지는 형태**가 됨.  
 
 
 작성중
