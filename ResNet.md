@@ -169,6 +169,6 @@ ResNet34-A는 shortcut-connection의 차원을 zero padding으로 맞춰서 shor
     <em>Eqn.(6) Derivative of loss function </em>
 </p>  
 
-이런 식에서 gradient vanishing이 일어나려면 미니배치들의 모든 샘플의 <img src="https://render.githubusercontent.com/render/math?math={{\partial}\over{\partial x_l}}\sum_{i=l}^{L-1}F">이 -1이 되어야 하는데 그럴 가능성은 매우 낮음. 그러기에 **weights를 굉장히 작게 initialize해도 gradient vanishing이 발생하지 않음.** 논문의 나머지 부분은 위에서 설명한 부분을 반영해 shortcut-connection에 residual과 element-wise addition을 제외한 어떠한 연산도 하지 않으면서도 가장 효율적인 residual learning 방식을 찾음.
+이런 식에서 gradient vanishing이 일어나려면 미니배치들의 모든 샘플의 <img src="https://render.githubusercontent.com/render/math?math={{\partial}\over{\partial x_l}}\sum_{i=l}^{L-1}F">이 -1이 되어야 하는데 그럴 가능성은 매우 낮음. 그러기에 **weights를 굉장히 작게 initialize해도 gradient vanishing이 발생하지 않음.** 논문의 나머지 부분은 위에서 설명한 부분을 반영해 shortcut-connection에 residual과 element-wise addition을 제외한 어떠한 연산도 하지 않으면서도 가장 효율적인 residual learning 방식을 찾음. Shortcut-connection이 identity mapping이여야 하는 이유도 linear projection과 비교하며 설명하나, gradient vanishing이 발생하는 이유와 같고 constant scaling, exclusive gating, shortcut-only gating, dropout 모두 identity mapping보다 높은 train error를 보였기에 오히려 degradation problem을 유발한다 정도만 알고가면 될꺼같아서 넘김.  
 
 작성중
