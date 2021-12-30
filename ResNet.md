@@ -127,12 +127,12 @@ ResNet34-A는 shortcut-connection의 차원을 zero padding으로 맞춰서 하�
 
 ## Identity Mappings in Deep Residual Networks  
 
-*여기서부턴 ResNet 논문이 아닌 Residual network를 연구한 추가적인 논문임.** 해당 논문을 추가한 이유는 해당 논문에서 설명하는 2가지 부분을 살펴보기 위함임.  
+**여기서부턴 ResNet 논문이 아닌 Residual network를 연구한 추가적인 논문임.** 해당 논문을 추가한 이유는 해당 논문에서 설명하는 2가지 부분을 살펴보기 위함임.  
 
 1. Residual learning이 잘 되는 조건 분석
 2. 1에 기반해 더 나은 Residual learning 방식 제안  
 
-우선 residual learning이 학습이 잘 되는 이유부터 확인해봄. 앞에서 본 shortcut-connection을 사용하는 stacked-layer를 *"Residual Units"* 라고 정의한 후 이를 수식으로 나타낸다면 다음 Eqn.(3)과 같이 나옴.  
+우선 residual learning이 잘 되는 조건부터 알아봄. 앞에서 본 shortcut-connection을 사용하는 stacked-layer를 *"Residual Units"* 라고 정의한 후 이를 수식으로 나타낸다면 다음 Eqn.(3)과 같이 나옴.  
 
 <p align = "center">
 <img width = "300" src="https://render.githubusercontent.com/render/math?math=\begin{gathered} y_l = h(x_l) %2b F(x_l, W_l), \\ x_{l%2b1} = f(y_l) \end{gathered}">  
@@ -143,7 +143,7 @@ ResNet34-A는 shortcut-connection의 차원을 zero padding으로 맞춰서 하�
 
 <img src="https://render.githubusercontent.com/render/math?math=x_l">이 <img src="https://render.githubusercontent.com/render/math?math=l">번째 층의 input일 때, <img src="https://render.githubusercontent.com/render/math?math=W_l">은 <img src="https://render.githubusercontent.com/render/math?math=l">층의 parameter이며, <img src="https://render.githubusercontent.com/render/math?math=F">는 residual function, <img src="https://render.githubusercontent.com/render/math?math=f">는 ReLU activation이고, 마지막으로 <img src="https://render.githubusercontent.com/render/math?math=h">는 identity mapping임.  
 
-만약 <img src="https://render.githubusercontent.com/render/math?math=f">를 ReLU가 아닌 identity mapping으로 만든다면 <img src="https://render.githubusercontent.com/render/math?math=x_{l%2b1}\equiv y_l">이기에 Eqn.(3)을 다음과 같이 쓸 수 있다.  
+만약 <img src="https://render.githubusercontent.com/render/math?math=f">를 ReLU가 아닌 identity mapping으로 만든다면 <img src="https://render.githubusercontent.com/render/math?math=x_{l%2b1}\equiv y_l">이기에 Eqn.(3)을 다음과 같이 쓸 수 있음.  
 
 <p align = "center">
 <img width = "300" src="https://render.githubusercontent.com/render/math?math=x_{l%2b1}=x_l%2bF(x_l,W_l)">  
