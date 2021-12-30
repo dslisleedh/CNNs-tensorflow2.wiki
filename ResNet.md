@@ -123,7 +123,7 @@ Bottleneck block이 4배나 더 많은 공간정보(channel)을 다루고 하나
 </p>  
 
 Fig.7을 확인하면 증가한 parameter 갯수에 비해 엄청난 성능 증가율을 보여주고 있음.   
-ResNet34-A는 shortcut-connection의 차원을 zero padding으로 맞춰서 하나의 shortcut-connection에 parameter를 하나도 소모하지 않은 것이고, ResNet34-B는 차원을 늘릴때만 linear projection을, ResNet34-C는 모든 shortcut-connection에 linear projection을 한 것임. 앞에서 언급했듯이 성능 증가폭에서 B가 가장 합리적이여서 B를 선택함.  
+ResNet34-A는 shortcut-connection의 차원을 zero padding으로 맞춰서 shortcut-connection에 parameter를 하나도 소모하지 않은 것이고, ResNet34-B는 차원을 늘릴때만 linear projection을, ResNet34-C는 모든 shortcut-connection에 linear projection을 한 것임. 앞에서 언급했듯이 성능 증가폭에서 B가 가장 합리적이여서 B를 선택함.  
 
 ## Identity Mappings in Deep Residual Networks  
 
