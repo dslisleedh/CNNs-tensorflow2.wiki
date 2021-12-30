@@ -55,8 +55,8 @@ Feed-forward neural net 에서는 x를 1개 이상의 층을 거쳐 나온 결�
 
 shortcut-connection의 차원을 맞추는 방법은 여러가지를 고려했다함.   
 1. Zero padding  
-2. Linear projection(<img src="https://render.githubusercontent.com/render/math?math=W_s\in\mathbb{R}^{n\times1}">)  
-3. Square matrix(<img src="https://render.githubusercontent.com/render/math?math=W_s\in\mathbb{R}^{n\times m}">)  
+2. Linear projection(<img src="https://render.githubusercontent.com/render/math?math=W_s\in\mathbb{R}^{1\times n}">)  
+3. Square matrix(<img src="https://render.githubusercontent.com/render/math?math=W_s\in\mathbb{R}^{m\times n}">)  
 
  1 < 2 < 3 순으로 성능이 좋으나, 1은 residual connection에서 학습하는 내용이 없다 해석했고, 2만으로도 degradation problem을 해결할 수 있었기에 적은 parameter를 위해 2를 선택했다함.  
 또한 output dimension이 같아도 Eqn. (2)처럼 모든 shortcut-connection에 linear projection을 해봤지만, parameter 대비 성능증가가 적었다함.
