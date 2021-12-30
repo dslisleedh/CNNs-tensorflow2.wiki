@@ -126,12 +126,12 @@ ResNet34-A는 shortcut-connection의 차원을 zero padding으로 맞춰서 shor
 
 ## Identity Mappings in Deep Residual Networks  
 
-**여기서부턴 ResNet 논문이 아닌 Residual network를 연구한 추가적인 논문임.** 해당 논문을 추가한 이유는 해당 논문에서 설명하는 2가지 부분을 살펴보기 위함임.  
+**여기서부턴 ResNet 논문이 아닌 Residual network를 연구한 추가적인 논문임.** ResNet 논문 하나만 보고 넘어갈려 했지만, 이후 residual learning의 발달에 큰 영향을 줬기에 같이 리뷰함. 해당 논문에서 설명하는 것은 2개로 요약할 수 있음.
 
-1. Residual learning이 잘 되는 조건 분석
-2. 1에 기반해 더 나은 Residual learning 방식 제안  
+1. Residual learning이 잘 되게 수학적으로 풀어봄  
+2. 1에 기반해 더 나은 Residual learning 제안  
 
-우선 residual learning이 잘 되는 조건부터 알아봄. 앞에서 본 shortcut-connection을 사용하는 stacked-layer를 *"Residual Units"* 라고 정의한 후 이를 수식으로 나타낸다면 다음 Eqn.(3)과 같이 나옴.  
+우선 1번부터 확인해봄. 앞에서 본 shortcut-connection을 사용하는 stacked-layer를 *"Residual Units"* 라고 정의한 후 이를 수식으로 나타낸다면 다음 Eqn.(3)과 같이 나옴.  
 
 <p align = "center">
 <img width = "300" src="https://render.githubusercontent.com/render/math?math=\begin{gathered} y_l = h(x_l) %2b F(x_l, W_l), \\ x_{l%2b1} = f(y_l) \end{gathered}">  
@@ -160,7 +160,8 @@ ResNet34-A는 shortcut-connection의 차원을 zero padding으로 맞춰서 shor
     <em>Eqn.(5) Generalized Residual Units </em>
 </p>  
 
-이런식으로 식이 완성됨. 즉 기존의 식은 각 층들이 서로 곱해졌으나, <img src="https://render.githubusercontent.com/render/math?math=f">를 identity mapping으로 바꿈으로써 input에 **각 층들이 더해지는 형태**가 됨.  
+이런식으로 식이 완성됨. 즉 기존의 식은 input에 다음 층들이 계속 곱해지는 형태였으나, <img src="https://render.githubusercontent.com/render/math?math=f">를 identity mapping으로 바꿈으로써 단순히 input에 **각 층들이 더해지는 형태**가 됨. 이런 형태의 장점은 backpropagation할 때 나타남.  
+ 
 
 
 작성중
