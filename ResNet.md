@@ -154,14 +154,21 @@ ResNet34-A는 shortcut-connection의 차원을 zero padding으로 맞춰서 shor
 이를 얕은 <img src="https://render.githubusercontent.com/render/math?math=l">층에 대한 깊은 <img src="https://render.githubusercontent.com/render/math?math=L">층의 식으로 일반화하면 
 
 <p align = "center">
-<img width = "300" src="https://render.githubusercontent.com/render/math?math=x_L=x_l%2b\sum_{k=l}^{L%2D1} F(x_i,W_i)">  
+<img width = "300" src="https://render.githubusercontent.com/render/math?math=\displaystyle x_L=x_l%2b\sum_{k=l}^{L%2D1} F(x_i,W_i)">  
 </p>  
 <p align = "center">
     <em>Eqn.(5) Generalized Residual Units </em>
 </p>  
 
-이런식으로 식이 완성됨. 즉 기존의 식은 input에 다음 층들이 계속 곱해지는 형태였으나, <img src="https://render.githubusercontent.com/render/math?math=f">를 identity mapping으로 바꿈으로써 단순히 input에 **각 층들이 더해지는 형태**가 됨. 이런 형태의 장점은 backpropagation할 때 나타남.  
- 
+이런식으로 식이 완성됨. 즉 기존의 식은 input에 다음 층들이 계속 곱해지는 형태였으나, <img src="https://render.githubusercontent.com/render/math?math=f">를 identity mapping으로 바꿈으로써 단순히 input에 **각 층들이 더해지는 형태**가 됨. 이런 형태의 장점은 backpropagation할 때 나타남. Loss function을 <img src="https://render.githubusercontent.com/render/math?math=\epsilon">이라 표기할 때,  
 
+<p align = "center">
+<img width = "600" src="https://render.githubusercontent.com/render/math?math={{\partial\epsilon}\over{\partial x_l}} = {{\partial\epsilon}\over{\partial X_L}}{{\partial X_L}\over{\partial x_l}}={{\partial\epsilon}\over{\partial X_L}}(1%2b{{\partial}\over{\partial x_l}}\displaystyle\sum_{i=l}^{L%2D1}F(x_i,W_i))">  
+</p>  
+<p align = "center">
+    <em>Eqn.(6) Derivative of loss function </em>
+</p>  
+
+이런 식에서 gradient vanishing이 일어나려면 미니배치들의 모든 샘플의 <img src="https://render.githubusercontent.com/render/math?math={{\partial}\over{\partial x_l}}\sum_{i=l}^{L-1}F">이 -1이 되어야 하는데 그럴 가능성은 매우 낮음. 그러기에 **weights를 굉장히 작게 initialize해도 gradient vanishing이 발생하지 않음.** 논문의 나머지 부분은 위에서 설명한 부분을 반영해 shortcut-connection에 residual과 element-wise addition을 제외한 어떠한 연산도 하지 않으면서도 가장 효율적인 residual learning 방식을 찾음.
 
 작성중
