@@ -115,7 +115,7 @@ shortcut-connection의 차원을 맞추는 방법은 여러가지를 고려했�
 
 Bottleneck block이 4배나 더 많은 공간정보(channel)을 다루고 하나의 block에 더 많은 레이어가 들어가있지만, 오히려 parameter의 수가 적은 것을 볼 수 있음. 물론 Eqn.(2)의 linear projection(<img src="https://render.githubusercontent.com/render/math?math=W_s">)이나 마지막의 분류기의 FFN Layer때문에 더 많은 parameter를 갖긴함. Fig.6을 확인하면 ResNet50이 ResNet34보다 같은 블록 갯수에 레이어가 16개나 많지만 parameter 개수는 <img src="https://render.githubusercontent.com/render/math?math=2\times 10^8">개 밖에 차이나지 않음.
 <p align = "center">
-    <img src="https://github.com/dslisleedh/CNNs-tensorflow2/blob/main/4ResNet/src/BuildingBlocks.jpg">  
+    <img src="https://github.com/dslisleedh/CNNs-tensorflow2/blob/main/4ResNet/src/ErrorRate.jpg">  
 </p>  
 <p align = "center">
     <em>Fig.7 ResNet의 error rate</em>
@@ -124,14 +124,11 @@ Bottleneck block이 4배나 더 많은 공간정보(channel)을 다루고 하나
 Fig.7을 확인하면 증가한 parameter 갯수에 비해 엄청난 성능 증가율을 보여주고 있음.   
 ResNet34-A는 shortcut-connection의 차원을 zero padding으로 맞춰서 shortcut-connection에 parameter를 하나도 소모하지 않은 것이고, ResNet34-B는 차원을 늘릴때만 linear projection을, ResNet34-C는 모든 shortcut-connection에 linear projection을 한 것임. 앞에서 언급했듯이 성능 증가폭에서 B가 가장 합리적이여서 B를 선택함.  
 
-## Identity Mappings in Deep Residual Networks  
+## Identity Mappings in Deep Residual Networks [[arXiv]](https://arxiv.org/abs/1603.05027)  
 
-**여기서부턴 ResNet 논문이 아닌 Residual network를 연구한 추가적인 논문임.** ResNet 논문 하나만 보고 넘어갈려 했지만, 이후 residual learning의 발달에 큰 영향을 줬기에 같이 리뷰함. 해당 논문에서 설명하는 것은 2개로 요약할 수 있음.
+**여기서부턴 ResNet 논문이 아닌 Residual network를 연구한 추가적인 논문임.** ResNet 논문 하나만 보고 넘어갈려 했지만, 이후 residual learning의 발달에 큰 영향을 줬기에 같이 리뷰함. 해당 논문에서는 더 안정적이고 성능을 끌어낼 수 있는 Residual network구조를 수식으로, 그리고 수식을 바탕으로 실험을 통해 알아냄.
 
-1. Residual learning이 잘 되게 수학적으로 풀어봄  
-2. 1에 기반해 더 나은 Residual learning 제안  
-
-우선 1번부터 확인해봄. 앞에서 본 shortcut-connection을 사용하는 stacked-layer를 *"Residual Units"* 라고 정의한 후 이를 수식으로 나타낸다면 다음 Eqn.(3)과 같이 나옴.  
+우선 앞에서 본 shortcut-connection을 사용하는 stacked-layer를 *"Residual Units"* 라고 정의한 후 이를 수식으로 나타낸다면 다음 Eqn.(3)과 같이 나옴.  
 
 <p align = "center">
 <img width = "300" src="https://render.githubusercontent.com/render/math?math=\begin{gathered} y_l = h(x_l) %2b F(x_l, W_l), \\ x_{l%2b1} = f(y_l) \end{gathered}">  
@@ -169,8 +166,12 @@ ResNet34-A는 shortcut-connection의 차원을 zero padding으로 맞춰서 shor
     <em>Eqn.(6) Derivative of loss function </em>
 </p>  
 
-Eqn.(6)에서 gradient vanishing이 일어나려면 미니배치들의 모든 샘플의 <img src="https://render.githubusercontent.com/render/math?math={{\partial}\over{\partial x_l}}\sum_{i=l}^{L-1}F">이 -1이 되어야 하는데 그럴 가능성은 매우 희박함. 그러기에 **weights를 굉장히 작게 initialize해도 gradient vanishing이 발생하지 않음.** <img src="https://render.githubusercontent.com/render/math?math=h">가 identity mapping이여야 하는 이유도 linear projection과 비교하며 설명하나, gradient vanishing이 발생하는 이유와 같고 <img src="https://render.githubusercontent.com/render/math?math=f">로 실험한 constant scaling, exclusive gating, shortcut-only gating, dropout 모두 identity mapping보다 높은 train error를 보였기에 오히려 degradation problem을 유발한다 정도만 알고가면 될꺼같아서 넘김.  
+Eqn.(6)에서 gradient vanishing이 일어나려면 미니배치들의 모든 샘플의 <img src="https://render.githubusercontent.com/render/math?math={{\partial}\over{\partial x_l}}\sum_{i=l}^{L-1}F">이 -1이 되어야 하는데 그럴 가능성은 매우 희박함. 그러기에 **weights를 굉장히 작게 initialize해도 gradient vanishing이 발생하지 않음.**  
 
-논문의 나머지 부분은 앞에서 얻은 내용들을 바탕으로 <img src="https://render.githubusercontent.com/render/math?math=F">(residual mapping)의 순서를 어떻게 조정하여 최상의 성능을 이끌어낼 수 있는가임.
+여기서 중요한 점은 ReLU activation의 위치에 모델의 성능이 크게 좌우될 수 있다는 것임. 그럼 ReLU Activation은 어디에 위치해야 할까? 를 나머지 부분에서 실험을 통해 확인해봄. 확인해본 구조는 다음과 같음.  
+
+1. BN after addition  
+2. ReLU before addition  
+3. Post-activation & Pre-activation
 
 작성중
