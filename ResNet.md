@@ -113,7 +113,7 @@ shortcut-connection의 차원을 맞추는 방법은 여러가지를 고려했�
     <em>Fig.6 ResNet의 parameter 및 hyperparameter</em>
 </p>  
 
-Bottleneck block이 4배나 더 많은 공간정보(channel)을 다루고 하나의 block에 더 많은 레이어가 들어가있지만, 오히려 parameter의 수가 적은 것을 볼 수 있음. 물론 Eqn.(2)의 linear projection(<img src="https://render.githubusercontent.com/render/math?math=W_s">)이나 마지막의 분류기의 FFN Layer때문에 더 많은 parameter를 갖긴함. Fig.6을 확인하면 ResNet50이 ResNet34보다 같은 블록 갯수에 레이어가 16개나 많지만 parameter 개수는 <img src="https://render.githubusercontent.com/render/math?math=2\times 10^8">개 밖에 차이나지 않음.
+Bottleneck block이 4배나 더 많은 channel을 다루고 하나의 block에 더 많은 레이어가 들어가있지만, 오히려 parameter의 수가 적은 것을 볼 수 있음. 물론 Eqn.(2)의 linear projection(<img src="https://render.githubusercontent.com/render/math?math=W_s">)이나 마지막의 분류기의 FFN Layer때문에 더 많은 parameter를 갖긴함. Fig.6을 확인하면 ResNet50이 ResNet34보다 같은 블록 갯수에 레이어가 16개나 많지만 parameter 개수는 <img src="https://render.githubusercontent.com/render/math?math=2\times 10^8">개 밖에 차이나지 않음.
 <p align = "center">
     <img src="https://github.com/dslisleedh/CNNs-tensorflow2/blob/main/4ResNet/src/ErrorRate.jpg">  
 </p>  
