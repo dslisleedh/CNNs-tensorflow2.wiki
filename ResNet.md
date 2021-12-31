@@ -131,7 +131,7 @@ ResNet34-A는 shortcut-connection의 차원을 zero padding으로 맞춰서 shor
 우선 앞에서 본 shortcut-connection을 사용하는 stacked-layer를 *"Residual Units"* 라고 정의한 후 이를 수식으로 나타낸다면 다음 Eqn.(3)과 같이 나옴.  
 
 <p align = "center">
-<img width = "300" src="https://render.githubusercontent.com/render/math?math=\begin{gathered} y_l = h(x_l) %2b F(x_l, W_l), \\ x_{l%2b1} = f(y_l) \end{gathered}">  
+    <img width = "300" src="https://render.githubusercontent.com/render/math?math=\begin{gathered} y_l = h(x_l) %2b F(x_l, W_l), \\ x_{l%2b1} = f(y_l) \end{gathered}">  
 </p>  
 <p align = "center">
     <em>Eqn.(3) Residual Units</em>
@@ -142,7 +142,7 @@ ResNet34-A는 shortcut-connection의 차원을 zero padding으로 맞춰서 shor
 만약 <img src="https://render.githubusercontent.com/render/math?math=f">를 ReLU가 아닌 identity mapping으로 만든다면 <img src="https://render.githubusercontent.com/render/math?math=x_{l%2b1}\equiv y_l">이기에 Eqn.(3)을 다음과 같이 쓸 수 있음.  
 
 <p align = "center">
-<img width = "300" src="https://render.githubusercontent.com/render/math?math=x_{l%2b1}=x_l%2bF(x_l,W_l)">  
+    <img width = "300" src="https://render.githubusercontent.com/render/math?math=x_{l%2b1}=x_l%2bF(x_l,W_l)">  
 </p>  
 <p align = "center">
     <em>Eqn.(4) Residual Units when <img src="https://render.githubusercontent.com/render/math?math=f"> is identity mapping</em>
@@ -151,7 +151,7 @@ ResNet34-A는 shortcut-connection의 차원을 zero padding으로 맞춰서 shor
 이를 얕은 <img src="https://render.githubusercontent.com/render/math?math=l">층에 대한 깊은 <img src="https://render.githubusercontent.com/render/math?math=L">층의 식으로 일반화하면 
 
 <p align = "center">
-<img width = "300" src="https://render.githubusercontent.com/render/math?math=\displaystyle x_L=x_l%2b\sum_{k=l}^{L%2D1} F(x_i,W_i)">  
+    <img width = "300" src="https://render.githubusercontent.com/render/math?math=\displaystyle x_L=x_l%2b\sum_{k=l}^{L%2D1} F(x_i,W_i)">  
 </p>  
 <p align = "center">
     <em>Eqn.(5) Generalized Residual Units </em>
@@ -160,7 +160,7 @@ ResNet34-A는 shortcut-connection의 차원을 zero padding으로 맞춰서 shor
 이런식으로 식이 완성됨. 즉 기존의 식은 input에 다음 층들이 계속 곱해지는 형태였으나, <img src="https://render.githubusercontent.com/render/math?math=f">를 identity mapping으로 바꿈으로써 단순히 input에 **각 층들이 더해지는 형태**가 됨. 이런 형태의 장점은 backpropagation할 때 나타남. Loss function을 <img src="https://render.githubusercontent.com/render/math?math=\epsilon">이라 표기할 때,  
 
 <p align = "center">
-<img width = "600" src="https://render.githubusercontent.com/render/math?math={{\partial\epsilon}\over{\partial x_l}} = {{\partial\epsilon}\over{\partial X_L}}{{\partial X_L}\over{\partial x_l}}={{\partial\epsilon}\over{\partial X_L}}(1%2b{{\partial}\over{\partial x_l}}\displaystyle\sum_{i=l}^{L%2D1}F(x_i,W_i))">  
+    <img width = "600" src="https://render.githubusercontent.com/render/math?math={{\partial\epsilon}\over{\partial x_l}} = {{\partial\epsilon}\over{\partial X_L}}{{\partial X_L}\over{\partial x_l}}={{\partial\epsilon}\over{\partial X_L}}(1%2b{{\partial}\over{\partial x_l}}\displaystyle\sum_{i=l}^{L%2D1}F(x_i,W_i))">  
 </p>  
 <p align = "center">
     <em>Eqn.(6) Derivative of loss function </em>
@@ -170,8 +170,45 @@ Eqn.(6)에서 gradient vanishing이 일어나려면 미니배치들의 모든 �
 
 여기서 중요한 점은 ReLU activation의 위치에 모델의 성능이 크게 좌우될 수 있다는 것임. 그럼 ReLU Activation은 어디에 위치해야 할까? 를 나머지 부분에서 실험을 통해 확인해봄. 확인해본 구조는 다음과 같음.  
 
-1. BN after addition  
-2. ReLU before addition  
-3. Post-activation & Pre-activation
+<p align = "center">
+    <img src="https://github.com/dslisleedh/CNNs-tensorflow2/blob/main/4ResNet/src/ResidualUnits.jpg">  
+</p>  
+<p align = "center">
+    <em>Fig.8 Tested Residual Units</em>
+</p>  
 
-작성중
+1. **BN after addition**  
+우선 <img src="https://render.githubusercontent.com/render/math?math=f">를 identity mapping으로 만들기 전에 <img src="https://render.githubusercontent.com/render/math?math=f">를 BN  + ReLU로 만들어서 성능을 측정해 봤으나, 역시나 기존 모델모다 성능이 떨어졌음. Fig.8의 (b)에 해당함.  
+
+2. **Post-activation**  
+<img src="https://render.githubusercontent.com/render/math?math=f">를 identity mapping으로 만드는 가장 단순한 방법은 <img src="https://render.githubusercontent.com/render/math?math=f">의 ReLU를 <img src="https://render.githubusercontent.com/render/math?math=F">의 마지막에 넣는 것임. 즉 원래는 <img src="https://render.githubusercontent.com/render/math?math=F">의 마지막 층은 linear activation이고 <img src="https://render.githubusercontent.com/render/math?math=f">에서 ReLU를 했었지만, <img src="https://render.githubusercontent.com/render/math?math=F">의 마지막층에서 ReLU activation을 함으로써 <img src="https://render.githubusercontent.com/render/math?math=f">에서 ReLU activation을 하지 않아도 되게 만드는 것임.  
+이 방식의 문제점은 residual의 범위는 <img src="https://render.githubusercontent.com/render/math?math=(%2D\infty, %2B\infty)">여야 하나 ReLU를 적용함으로써 residual의 범위가 <img src="https://render.githubusercontent.com/render/math?math=(0, %2B\infty)">이 되고, 이는 forward propagation이 진행될 수록 값이 점점 더 커지게 만들기에 문제가됨. 실제 실험에서도 성능이 안좋았음. Fig.8의 (c)에 해당함.  
+
+3. **Pre-activation**  
+ 그럼 이번엔 반대로 <img src="https://render.githubusercontent.com/render/math?math=x_l">층에 <img src="https://render.githubusercontent.com/render/math?math=f">의 ReLU를 <img src="https://render.githubusercontent.com/render/math?math=x_{l%2b1}">층에 residual mapping(<img src="https://render.githubusercontent.com/render/math?math=F">)의 입력단으로 이동함. 원래는 <img src="https://render.githubusercontent.com/render/math?math=x_{l%2b1}">층의 shortcut-connection(<img src="https://render.githubusercontent.com/render/math?math=h">)와 residual mapping(<img src="https://render.githubusercontent.com/render/math?math=F">) 모두 ReLU를 거친 값을 받았지만, <img src="https://render.githubusercontent.com/render/math?math=f">의 ReLU를 이동함으로써 residual mapping(<img src="https://render.githubusercontent.com/render/math?math=F">)만 ReLU를 거친 값을 받게 되기에 Asymmetric하게됨. 이를 수식으로 나타내면 다음 Eqn.(7)과 같이 됨.  
+
+<p align = "center">
+    <img width = "300" src="https://render.githubusercontent.com/render/math?math=x_{l%2B+1}=x_l%2BF(\hat f(x_l), W_l)">  
+</p>  
+<p align = "center">
+    <em>Eqn.(7) Asymmetric Residual Unit</em>
+</p>  
+
+pre-activation도 2가지 방식을 만들어 비교했는데 첫 번째는 **ReLU만 <img src="https://render.githubusercontent.com/render/math?math=W_l">연산의 앞으로 보내는 ReLU-only pre-activation**(Fig.8 (d))이고, 두 번째는 **BN와 ReLU 모두 <img src="https://render.githubusercontent.com/render/math?math=W_l">연산의 앞으로 보내는 full pre-activation**(Fig.8 (e))임. ReLU-only pre-activation은 기존 모델과 비슷한 성능을 보였으나 full pre-activation은 월등히 나은 성능을 보임. Full pre-activation 모델은 2가지 장점이 있기 때문에 좋은 성능을 보였다 해석했음.  
+
+1. Ease of optimization  
+앞에서 봤듯이 <img src="https://render.githubusercontent.com/render/math?math=f">를 identity mapping으로 바꾸면 학습의 난이도가 훨씬 낮아져서 학습 초반에 더 빨리 Loss가 감소함. <img src="https://render.githubusercontent.com/render/math?math=f">를 ReLU와 했을때와의 차이는 층이 깊어질수록 더 커짐.  
+
+2. Reducing overgitting  
+full pre-activation 모델은 기존 모델과 비교해서 train loss는 높지만 test loss는 낮은, regularization된 것과 같은 성능을 보임. 이는 BN의 위치 때문이라 논문에서는 해석했는데, 기존 모델의 residual mapping(<img src="https://render.githubusercontent.com/render/math?math=F">)을 2층으로 예시 든다면 Weights -> BN -> ReLU -> Weights -> BN임. 이후 normalization 되지 않은 shortcut과 합쳐지고(<img src="https://render.githubusercontent.com/render/math?math=y_l">) 그 값이 <img src="https://render.githubusercontent.com/render/math?math=f">를 거친 후 다음 층(<img src="https://render.githubusercontent.com/render/math?math=x_l">)의 Input으로 들어가기에 사실상 BN이 없는 것과 같지만, full pre-activation 모델의 <img src="https://render.githubusercontent.com/render/math?math=F">는 BN -> ReLU -> Weights -> BN -> ReLU -> Weights기에 두가지 BN의 효과를 온전히 다 받을수 있음.  
+
+또한 Shortcut-connection이 identity mapping이 아닌 경우도 실험해봤지만, Dropout/linear projection/constant scaling/exclusive gating 등 모든 대안이 gradient vanishing을 유발하거나 degradation problem을 유발하기에 identity mapping을 사용하는것이 최선이라 설명함.  
+
+<p align = "center">
+    <img src="https://github.com/dslisleedh/CNNs-tensorflow2/blob/main/4ResNet/src/CompareCIFAR100.jpg">  
+</p>  
+<p align = "center">
+    <em>Fig.9 Comparison on CIFAR-100</em>
+</p>  
+
+논문에서는 1001층의 아주 깊은 신경망을 만들었으며, Fig.9에서 보이는 것 처럼 기존 ResNet으로 1001층을 만들었을 땐 degradation problem이 발생하지만 full pre-activation모델로 1001층을 만들었을땐 정확도가 더 좋아지는 것을 보여줌.  
