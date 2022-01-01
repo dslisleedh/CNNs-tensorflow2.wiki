@@ -202,7 +202,7 @@ pre-activation도 2가지 방식을 만들어 비교했는데 첫 번째는 **Re
 2. Reducing overgitting  
 full pre-activation 모델은 기존 모델과 비교해서 train loss는 높지만 test loss는 낮은, regularization된 것과 같은 성능을 보임. 이는 BN의 위치 때문이라 논문에서는 해석했는데, 기존 모델의 residual mapping(<img src="https://render.githubusercontent.com/render/math?math=F">)을 2층으로 예시 든다면 Weights -> BN -> ReLU -> Weights -> BN임. 이후 normalization 되지 않은 shortcut과 합쳐지고(<img src="https://render.githubusercontent.com/render/math?math=y_l">) 그 값이 <img src="https://render.githubusercontent.com/render/math?math=f">를 거친 후 다음 층(<img src="https://render.githubusercontent.com/render/math?math=x_l">)의 Input으로 들어가기에 사실상 BN이 없는 것과 같지만, full pre-activation 모델의 <img src="https://render.githubusercontent.com/render/math?math=F">는 BN -> ReLU -> Weights -> BN -> ReLU -> Weights기에 두가지 BN의 효과를 온전히 다 받을수 있음.  
 
-또한 Shortcut-connection이 identity mapping이 아닌 경우도 실험해봤지만, Dropout/linear projection/constant scaling/exclusive gating 등 모든 대안이 gradient vanishing을 유발하거나 degradation problem을 유발하기에 identity mapping을 사용하는것이 최선이라 설명함.  
+또한 Shortcut-connection이 identity mapping이 아닌 경우도 실험해봤지만, Dropout/linear projection/constant scaling/exclusive gating 등 모든 대안이 gradient vanishing을 유발하거나 degradation problem을 유발하기에 identity mapping을 사용하는것이 최선이라 설명함. 앞서 **ResNet에서 모든 Shortcut-connection에 linear projection을 했을 때 성능 증가치가 크지 않았다 했기에 identity mapping을 사용했다 했지만**, 해당 실험보다 더 깊게 신경망을 만들었을 땐 degradation problem이 발생했다함.  
 
 <p align = "center">
     <img src="https://github.com/dslisleedh/CNNs-tensorflow2/blob/main/4ResNet/src/CompareCIFAR100.jpg">  
@@ -212,3 +212,5 @@ full pre-activation 모델은 기존 모델과 비교해서 train loss는 높지
 </p>  
 
 논문에서는 1001층의 아주 깊은 신경망을 만들었으며, Fig.9에서 보이는 것 처럼 기존 ResNet으로 1001층을 만들었을 땐 degradation problem이 발생하지만 full pre-activation모델로 1001층을 만들었을땐 정확도가 더 좋아지는 것을 보여줌.  
+
+이 이후의 모델들을 봐도 기본 ResNet처럼 shortcut-connection, 혹은 <img src="https://render.githubusercontent.com/render/math?math=f">에는 어떠한 추가적인 레이어를 넣지 않는 것을 볼 수 있음.  
