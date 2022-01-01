@@ -213,4 +213,4 @@ full pre-activation 모델은 기존 모델과 비교해서 train loss는 높지
 
 논문에서는 1001층의 아주 깊은 신경망을 만들었으며, Fig.9에서 보이는 것 처럼 기존 ResNet으로 1001층을 만들었을 땐 degradation problem이 발생하지만 full pre-activation모델로 1001층을 만들었을땐 정확도가 더 좋아지는 것을 보여줌.  
 
-이 이후의 모델들을 봐도 기본 ResNet처럼 shortcut-connection, 혹은 <img src="https://render.githubusercontent.com/render/math?math=f">에는 어떠한 추가적인 레이어를 넣지 않는 것을 볼 수 있음.  
+이 이후의 모델들을 봐도 기본 ResNet과 달리 shortcut-connection, 혹은 <img src="https://render.githubusercontent.com/render/math?math=f">에는 어떠한 추가적인 레이어를 넣지 않는 것을 볼 수 있음.  
